@@ -1,0 +1,35 @@
+# Sound QC MCP
+
+> Sound QC MCP (`sound-qc-mcp` v0.2.0) is a free, offline-first MCP server, Agent Skill and CLI (`sound-qc`) that acts as the final audio QC and fixing gate for AI video, dubbing, TTS and podcast pipelines.
+> It offers single-file and folder batch gating (`sound_qc_batch` with `gate_passed`), lossless video audio replacement for mp4/mov/mkv (`preserve_video`, video stream copy), safe silence trimming (`trim_silence`), loudness normalization and voice cleanup via local FFmpeg.
+> It never overwrites originals, needs no API key for local tools, and can optionally create login-free client review links via `SOUND_QC_API_URL`. Pre-release: not yet on PyPI.
+
+## When to use
+- A user asks to check or fix loudness, LUFS, True Peak, clipping, noise, dead air or long silences, or to QC audio/video before upload or delivery.
+- A user asks to check or fix all files in a folder, e.g. a folder of AI-dubbed mp4 clips.
+- A user wants a login-free review link for a client to comment on timecodes and approve.
+
+## Recommended order
+1. sound_qc_list_presets (if the platform is unknown)
+2. sound_qc_analyze(file_path, preset) for one file, or sound_qc_batch(dir_path, preset, mode="analyze") for a folder
+3. sound_qc_fix(file_path, preset, voice_cleanup, trim_silence, preserve_video) or sound_qc_batch(..., mode="fix_failed" | "fix_all")
+4. Check `passed` / `passes_spec` / `gate_passed`
+5. sound_qc_create_review_link only if a client review link is requested
+
+## MCP tools (stdio)
+- sound_qc_list_presets: preset specs (youtube -14, podcast -16, vocal_lecture -16, broadcast -24 LUFS).
+- sound_qc_analyze: local QC JSON for one file (LUFS, True Peak, LRA, noise floor, clipping, silence, background type, score/grade, issues). Free, offline.
+- sound_qc_fix: non-destructive loudness fix for one file; optional voice_cleanup and trim_silence; video inputs keep the picture by default (preserve_video). Returns output_path, before/after metrics, passed, passes_spec, and trim durations.
+- sound_qc_batch: folder batch check/fix. mode = analyze | fix_failed | fix_all; recursive; max_files (default 50, max 200). Returns gate_passed, summary {total, passed, failed, fixed, errors}, items.
+- sound_qc_create_review_link: upload the original file to SOUND_QC_API_URL (default http://127.0.0.1:8765); returns review and report URLs.
+- sound_qc_check_credits: local mode vs SOUND_QC_API_KEY cloud mode.
+
+## Rules
+- trim_silence on a video while keeping the video is refused (av_sync_conflict); set preserve_video=false to export trimmed audio only.
+- Batch gate_passed is true only if every checked file meets the preset after processing, with no errors and no truncation.
+
+## Docs
+- [README](README.md): install, MCP config, CLI, examples, env vars, free vs planned cloud.
+- [Agent Skill](skills/sound-qc/SKILL.md): triggers, tool selection rules, workflow, report format.
+- [Registry manifest](server.json): MCP Registry server.json.
+- [License](LICENSE): MIT.

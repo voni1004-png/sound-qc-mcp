@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voni1004-png/sound-qc-mcp",
+  "title": "Sound QC",
+  "description": "Audio QC/fix gate for AI video, dubbing and podcasts: batch gate, video audio swap, silence trim.",
+  "version": "0.2.0",
+  "websiteUrl": "https://github.com/voni1004-png/sound-qc-mcp",
+  "repository": {
+    "url": "https://github.com/voni1004-png/sound-qc-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "sound-qc-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SOUND_QC_API_URL",
+          "description": "Sound QC web server for review links (default http://127.0.0.1:8765)",
+          "isRequired": false
+        },
+        {
+          "name": "SOUND_QC_API_KEY",
+          "description": "Optional key for hosted cloud features (planned)",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "SOUND_QC_ALLOWED_DIRS",
+          "description": "Optional allow-list of folders the server may read/write",
+          "isRequired": false
+        },
+        {
+          "name": "SOUND_QC_OUTPUT_DIR",
+          "description": "Optional default output folder for fixed files",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
