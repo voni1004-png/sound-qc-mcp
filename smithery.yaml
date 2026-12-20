@@ -1,0 +1,28 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+# Sound QC MCP - local stdio server. Runs via uvx once published on PyPI.
+# Requires FFmpeg (ffmpeg and ffprobe) on PATH. No API key needed.
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      allowedDirs:
+        type: string
+        description: "Optional allow-list of folders the server may read or write, separated by the OS path separator (SOUND_QC_ALLOWED_DIRS)."
+      outputDir:
+        type: string
+        description: "Optional default output folder for fixed files (SOUND_QC_OUTPUT_DIR)."
+      reviewServerUrl:
+        type: string
+        description: "Optional URL of a self-hosted Sound QC web server for client review links (SOUND_QC_API_URL). Defaults to http://127.0.0.1:8765."
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.allowedDirs) env.SOUND_QC_ALLOWED_DIRS = config.allowedDirs;
+      if (config.outputDir) env.SOUND_QC_OUTPUT_DIR = config.outputDir;
+      if (config.reviewServerUrl) env.SOUND_QC_API_URL = config.reviewServerUrl;
+      return { command: 'uvx', args: ['sound-qc-mcp'], env };
+    }
+  exampleConfig: {}

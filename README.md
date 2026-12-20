@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/sound-qc-mcp -->
 # Sound QC MCP
 
+[![Sound QC MCP on Glama](https://glama.ai/mcp/servers/voni1004-png/sound-qc-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/sound-qc-mcp)
+
 **Free, local-first MCP server, Agent Skill and CLI that acts as the final audio QC and fixing gate for AI video, dubbing and podcast pipelines** — folder batch pass/fail gates, loudness normalization (LUFS / True Peak), lossless video audio replacement (video stream copy), safe silence trimming, voice cleanup, and login-free client timecode review links.
 
 > Status: pre-release v0.2.0. Not yet published to PyPI or any MCP registry. Install from source until then.
