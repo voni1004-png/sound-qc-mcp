@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/sound-qc-mcp -->
 # Sound QC MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-sound-qc-mcp-aa4ff401/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-sound-qc-mcp-aa4ff401)
+
 [![Sound QC MCP on Glama](https://glama.ai/mcp/servers/voni1004-png/sound-qc-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/sound-qc-mcp)
 
 **Free, local-first MCP server, Agent Skill and CLI that acts as the final audio QC and fixing gate for AI video, dubbing and podcast pipelines** — folder batch pass/fail gates, loudness normalization (LUFS / True Peak), lossless video audio replacement (video stream copy), safe silence trimming, voice cleanup, and login-free client timecode review links.
