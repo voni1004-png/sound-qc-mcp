@@ -5,6 +5,12 @@ license: MIT
 compatibility: Requires ffmpeg/ffprobe on PATH and the Sound QC MCP server (stdio) or the sound-qc CLI. SOUND_QC_API_URL is optional and only used for review links; SOUND_QC_API_KEY and SOUND_QC_ALLOWED_DIRS are optional.
 ---
 
+## Install / run
+
+- MCP server (stdio), instant from GitHub: `uvx --from git+https://github.com/voni1004-png/sound-qc-mcp.git sound-qc-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/sound-qc-mcp.git sound-qc --help`
+- After PyPI release: `uvx sound-qc-mcp`
+
 # Sound QC Workflow (v0.2.0)
 
 ## Trigger conditions

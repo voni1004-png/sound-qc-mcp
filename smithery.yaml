@@ -1,5 +1,5 @@
 # Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
-# Sound QC MCP - local stdio server. Runs via uvx once published on PyPI.
+# Sound QC MCP - local stdio server. Runs via uvx directly from GitHub (PyPI pending).
 # Requires FFmpeg (ffmpeg and ffprobe) on PATH. No API key needed.
 
 startCommand:
@@ -23,6 +23,6 @@ startCommand:
       if (config.allowedDirs) env.SOUND_QC_ALLOWED_DIRS = config.allowedDirs;
       if (config.outputDir) env.SOUND_QC_OUTPUT_DIR = config.outputDir;
       if (config.reviewServerUrl) env.SOUND_QC_API_URL = config.reviewServerUrl;
-      return { command: 'uvx', args: ['sound-qc-mcp'], env };
+      return { command: 'uvx', args: ['--from', 'git+https://github.com/voni1004-png/sound-qc-mcp.git', 'sound-qc-mcp'], env };
     }
   exampleConfig: {}

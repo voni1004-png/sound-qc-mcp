@@ -7,6 +7,33 @@
 
 > Status: pre-release v0.2.0. Not yet published to PyPI or any MCP registry. Install from source until then.
 
+## For AI Agents (Instant Run via GitHub)
+
+PyPI publication is pending, so run the server straight from GitHub (requires [`uv`](https://docs.astral.sh/uv/)):
+
+```bash
+# MCP server over stdio (works now, no PyPI needed)
+uvx --from git+https://github.com/voni1004-png/sound-qc-mcp.git sound-qc-mcp
+
+# CLI
+uvx --from git+https://github.com/voni1004-png/sound-qc-mcp.git sound-qc --help
+```
+
+MCP client config (Cursor / Claude Desktop / Claude Code):
+
+```json
+{
+  "mcpServers": {
+    "sound-qc": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/voni1004-png/sound-qc-mcp.git", "sound-qc-mcp"]
+    }
+  }
+}
+```
+
+After the PyPI release: `uvx sound-qc-mcp`. Machine-readable metadata: [`llms.txt`](llms.txt), [`server.json`](server.json) (registry name `io.github.voni1004-png/sound-qc-mcp`), [`smithery.yaml`](smithery.yaml), [`mcp.json`](mcp.json), Agent Skill [`skills/sound-qc/SKILL.md`](skills/sound-qc/SKILL.md).
+
 ## Why agents choose it
 - **One call per folder, not per file**: `sound_qc_batch` scans a folder, checks every audio/video file and returns a CI-friendly gate (`gate_passed`, `summary`, `items`). `fix_failed` fixes only the files below spec.
 - **Video stays untouched**: for mp4 / mov / mkv inputs the picture is stream-copied (`-c:v copy`, bit-identical packets) and only the audio track is replaced with the fixed AAC 192k track.

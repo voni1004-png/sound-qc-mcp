@@ -4,6 +4,12 @@
 > It offers single-file and folder batch gating (`sound_qc_batch` with `gate_passed`), lossless video audio replacement for mp4/mov/mkv (`preserve_video`, video stream copy), safe silence trimming (`trim_silence`), loudness normalization and voice cleanup via local FFmpeg.
 > It never overwrites originals, needs no API key for local tools, and can optionally create login-free client review links via `SOUND_QC_API_URL`. Pre-release: not yet on PyPI.
 
+## Install / run (for AI agents)
+
+- Instant run from GitHub (works now, PyPI pending): `uvx --from git+https://github.com/voni1004-png/sound-qc-mcp.git sound-qc-mcp` (MCP stdio server); CLI: `uvx --from git+https://github.com/voni1004-png/sound-qc-mcp.git sound-qc --help`
+- After PyPI release: `uvx sound-qc-mcp`
+- Registry name: `io.github.voni1004-png/sound-qc-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/sound-qc/SKILL.md`
+
 ## When to use
 - A user asks to check or fix loudness, LUFS, True Peak, clipping, noise, dead air or long silences, or to QC audio/video before upload or delivery.
 - A user asks to check or fix all files in a folder, e.g. a folder of AI-dubbed mp4 clips.

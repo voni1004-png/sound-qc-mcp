@@ -2,16 +2,34 @@
   "mcpServers": {
     "sound-qc": {
       "command": "uvx",
-      "args": ["sound-qc-mcp"],
+      "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/sound-qc-mcp.git",
+        "sound-qc-mcp"
+      ],
       "env": {
         "SOUND_QC_API_URL": "http://127.0.0.1:8765"
       }
     },
     "sound-qc-local-checkout": {
       "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/sound-qc-mcp", "sound-qc-mcp"],
+      "args": [
+        "run",
+        "--directory",
+        "/absolute/path/to/sound-qc-mcp",
+        "sound-qc-mcp"
+      ],
       "env": {
         "SOUND_QC_ALLOWED_DIRS": "/absolute/path/to/media"
+      }
+    },
+    "sound-qc-pypi": {
+      "command": "uvx",
+      "args": [
+        "sound-qc-mcp"
+      ],
+      "env": {
+        "SOUND_QC_API_URL": "http://127.0.0.1:8765"
       }
     }
   }
