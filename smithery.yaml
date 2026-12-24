@@ -14,6 +14,9 @@ startCommand:
       outputDir:
         type: string
         description: "Optional default output folder for fixed files (SOUND_QC_OUTPUT_DIR)."
+      toolsets:
+        type: string
+        description: "MCP toolsets to expose: audio (default, 7 tools) or audio,subtitle (adds 5 subtitle tools)."
       reviewServerUrl:
         type: string
         description: "Optional URL of a self-hosted Sound QC web server for client review links (SOUND_QC_API_URL). Defaults to http://127.0.0.1:8765."
@@ -23,6 +26,7 @@ startCommand:
       if (config.allowedDirs) env.SOUND_QC_ALLOWED_DIRS = config.allowedDirs;
       if (config.outputDir) env.SOUND_QC_OUTPUT_DIR = config.outputDir;
       if (config.reviewServerUrl) env.SOUND_QC_API_URL = config.reviewServerUrl;
+      if (config.toolsets) env.SOUND_QC_TOOLSETS = config.toolsets;
       return { command: 'uvx', args: ['--from', 'git+https://github.com/voni1004-png/sound-qc-mcp.git', 'sound-qc-mcp'], env };
     }
   exampleConfig: {}

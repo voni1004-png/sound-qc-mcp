@@ -12,3 +12,6 @@ build/
 *.mp4
 sound_qc_output/
 .sqc_*/
+
+# demo assets are committed
+!docs/demo/**

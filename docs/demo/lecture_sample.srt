@@ -1,0 +1,15 @@
+1
+00:00:02,200 --> 00:00:05,900
+Welcome to the synthetic lecture sample
+
+2
+00:00:05,500 --> 00:00:05,700
+this cue overlaps and is far too short
+
+3
+00:00:12,800 --> 00:00:17,000
+Today we will check loudness, silence and subtitle timing in one delivery step for a very long caption line
+
+4
+00:00:17,200 --> 00:00:21,000
+Thanks for watching

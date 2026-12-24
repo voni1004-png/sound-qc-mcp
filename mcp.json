@@ -31,6 +31,16 @@
       "env": {
         "SOUND_QC_API_URL": "http://127.0.0.1:8765"
       }
+    },
+    "sound-qc-with-subtitles": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/sound-qc-mcp.git",
+        "sound-qc-mcp",
+        "--toolsets",
+        "audio,subtitle"
+      ]
     }
   }
 }

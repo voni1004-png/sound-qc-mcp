@@ -58,7 +58,7 @@ async def _run() -> dict:
                 report["server"] = f"{init.serverInfo.name} {init.serverInfo.version}"
                 tools = (await s.list_tools()).tools
                 names = {t.name for t in tools}
-                assert names == EXPECTED_TOOLS, names
+                assert names == EXPECTED_TOOLS | {"deliver_video_master"}, names
                 report["tools"] = sorted(names)
 
                 p = _payload(await s.call_tool("sound_qc_list_presets", {}))
@@ -218,10 +218,10 @@ async def _v02() -> dict:
         async with stdio_client(params) as (read, write):
             async with ClientSession(read, write) as s:
                 init = await s.initialize()
-                assert init.serverInfo.version == "0.2.0", init.serverInfo.version
+                assert init.serverInfo.version == "0.3.0", init.serverInfo.version
                 tools = (await s.list_tools()).tools
                 names = {t.name for t in tools}
-                assert names == EXPECTED_TOOLS | {"sound_qc_batch"}, names
+                assert names == EXPECTED_TOOLS | {"sound_qc_batch", "deliver_video_master"}, names
                 fix_tool = next(t for t in tools if t.name == "sound_qc_fix")
                 props = fix_tool.inputSchema["properties"]
                 for k in ("preserve_video", "trim_silence", "silence_threshold_db", "min_silence_sec"):

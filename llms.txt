@@ -1,6 +1,6 @@
 # Sound QC MCP
 
-> Sound QC MCP (`sound-qc-mcp` v0.2.0) is a free, offline-first MCP server, Agent Skill and CLI (`sound-qc`) that acts as the final audio QC and fixing gate for AI video, dubbing, TTS and podcast pipelines.
+> Sound QC MCP (`sound-qc-mcp` v0.3.0) is a free, offline-first MCP server, Agent Skill and CLI (`sound-qc`) that acts as the final audio QC and fixing gate for AI video, dubbing, TTS and podcast pipelines.
 > It offers single-file and folder batch gating (`sound_qc_batch` with `gate_passed`), lossless video audio replacement for mp4/mov/mkv (`preserve_video`, video stream copy), safe silence trimming (`trim_silence`), loudness normalization and voice cleanup via local FFmpeg.
 > It never overwrites originals, needs no API key for local tools, and can optionally create login-free client review links via `SOUND_QC_API_URL`. Pre-release: not yet on PyPI.
 
@@ -14,6 +14,13 @@
 - A user asks to check or fix loudness, LUFS, True Peak, clipping, noise, dead air or long silences, or to QC audio/video before upload or delivery.
 - A user asks to check or fix all files in a folder, e.g. a folder of AI-dubbed mp4 clips.
 - A user wants a login-free review link for a client to comment on timecodes and approve.
+
+## v0.3 additions
+- deliver_video_master(video_path, subtitle_path?, preset, trim_silence=true, ...): ONE video -> delivery MP4 (loudness normalized; long silences cut from video and audio together, video re-encoded only when cuts happen; corrected subtitles retimed and soft-embedded as mov_text) + corrected .srt sidecar + QC report JSON/HTML. Returns verdict PASS/WARN/FAIL, checks, output paths. Always available.
+- Optional subtitle toolset (--toolsets audio,subtitle or SOUND_QC_TOOLSETS=audio,subtitle): subtitle_inspect, subtitle_audit, subtitle_fix, subtitle_convert, subtitle_diff_sync (vendored from subsync-gate-mcp).
+- Default toolset exposes 7 tools; with subtitles, 12.
+- Every result includes schema_version; errors include error code, hint and next_step.
+- Demo (synthetic): docs/demo/before_after.gif
 
 ## Recommended order
 1. sound_qc_list_presets (if the platform is unknown)
@@ -29,9 +36,11 @@
 - sound_qc_batch: folder batch check/fix. mode = analyze | fix_failed | fix_all; recursive; max_files (default 50, max 200). Returns gate_passed, summary {total, passed, failed, fixed, errors}, items.
 - sound_qc_create_review_link: upload the original file to SOUND_QC_API_URL (default http://127.0.0.1:8765); returns review and report URLs.
 - sound_qc_check_credits: local mode vs SOUND_QC_API_KEY cloud mode.
+- deliver_video_master: delivery MP4 + subtitles + QC report in one call.
+- subtitle_* (optional toolset): subtitle QA, repair, conversion, diff-sync.
 
 ## Rules
-- trim_silence on a video while keeping the video is refused (av_sync_conflict); set preserve_video=false to export trimmed audio only.
+- In sound_qc_fix / sound_qc_batch, trim_silence on a video while keeping the video is refused (av_sync_conflict); set preserve_video=false to export trimmed audio only. deliver_video_master cuts silences from video and audio together and keeps A/V in sync.
 - Batch gate_passed is true only if every checked file meets the preset after processing, with no errors and no truncation.
 
 ## Docs

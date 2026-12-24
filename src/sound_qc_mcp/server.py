@@ -1029,7 +1029,7 @@ TrackArg = Annotated[int, Field(description="Zero-based audio track index for fi
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=False))
 def sound_qc_list_presets() -> dict:
     """List Sound QC delivery presets (youtube, podcast, vocal_lecture, broadcast) with target LUFS, tolerance and True Peak ceiling. Call first when the target platform is unknown or the user asks which loudness spec applies. Free, local, no API key."""
-    return do_list_presets()
+    return _with_schema(do_list_presets())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=False))
@@ -1040,7 +1040,7 @@ def sound_qc_analyze(
     audio_track: TrackArg = 0,
 ) -> dict:
     """Check a local audio or video file for loudness and delivery problems: integrated LUFS, True Peak, LRA, noise floor, clipping, silences, background music/noise, 0-100 score and grade, and a list of issues with timecodes. Use when the user says the audio is too quiet/loud, asks to check loudness/LUFS, clipping, noise, or to QC before upload/delivery. Call before sound_qc_fix. Re-running it on the fixed file is optional: sound_qc_fix already returns after-metrics and `passed`. Response field `passes_spec` says whether the file meets the preset. Free, offline, never modifies the file."""
-    return do_analyze(file_path, preset, include_waveform, audio_track)
+    return _with_schema(do_analyze(file_path, preset, include_waveform, audio_track))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
@@ -1055,9 +1055,9 @@ def sound_qc_fix(
     silence_threshold_db: Annotated[float, Field(description="Level below which audio counts as silence, in dBFS (-80..-10). Default -40. Lower (e.g. -50) if quiet speech gets trimmed.", ge=-80, le=-10)] = -40.0,
     min_silence_sec: Annotated[float, Field(description="Middle pauses longer than this (seconds, 0.2..10) are shortened to 0.35 s. Default 0.8.", ge=0.2, le=10)] = 0.8,
 ) -> dict:
-    """Fix ONE local audio/video file: normalize loudness to the preset (LUFS target + True Peak limiting), optional voice_cleanup, optional trim_silence. Use to normalize, make louder/quieter, fix clipping, clean noisy speech, remove dead air/long silences, or fix the audio of a single dubbed/AI video. Video inputs keep their picture by default (lossless video stream copy, only audio replaced) unless preserve_video=false. Never overwrites the original: writes a new file and returns output_path, before/after metrics, deltas and `passed`. On video files, trim_silence=true requires preserve_video=false (audio-only output); combining trim_silence with keeping the video returns av_sync_conflict. For a FOLDER or several files use sound_qc_batch instead. Free and local."""
-    return do_fix(file_path, preset, voice_cleanup, output_dir, audio_track, preserve_video, trim_silence,
-                  silence_threshold_db, min_silence_sec)
+    """Fix ONE local audio/video file: normalize loudness to the preset (LUFS target + True Peak limiting), optional voice_cleanup, optional trim_silence. Use to normalize, make louder/quieter, fix clipping, clean noisy speech, remove dead air/long silences, or fix the audio of a single dubbed/AI video. Video inputs keep their picture by default (lossless video stream copy, only audio replaced) unless preserve_video=false. Never overwrites the original: writes a new file and returns output_path, before/after metrics, deltas and `passed`. On video files, trim_silence=true requires preserve_video=false (audio-only output); combining trim_silence with keeping the video returns av_sync_conflict. To cut silences from video AND audio together (A/V stays in sync) and merge corrected subtitles, use deliver_video_master. For a FOLDER or several files use sound_qc_batch instead. Free and local."""
+    return _with_schema(do_fix(file_path, preset, voice_cleanup, output_dir, audio_track, preserve_video,
+                             trim_silence, silence_threshold_db, min_silence_sec))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
@@ -1076,8 +1076,8 @@ def sound_qc_batch(
     audio_track: TrackArg = 0,
 ) -> dict:
     """Batch-check or batch-fix ALL audio/video files in a FOLDER and return a pass/fail delivery gate. Use when the user names a folder, a batch, 'all files', 'every clip', AI-dubbed mp4s in a folder, or asks which files fail. mode='analyze' audits, 'fix_failed' fixes only files below spec, 'fix_all' normalizes every file. Returns gate_passed (true only if every checked file meets the preset after processing and nothing was truncated by max_files, the depth limit or the scan cap), summary {total, passed, failed, fixed, errors}, and per-file items with before/after scores and output_path. Originals are never modified; symlinks and paths outside allowed folders are skipped/blocked. Set recursive=true to include subfolders (up to depth 8); raise max_files (default 50, max 200) for larger folders. Video files keep their picture losslessly by default; for trimmed audio from videos set preserve_video=false. Check items[*].passed_final for remaining failures. For one file use sound_qc_analyze / sound_qc_fix. Free and local."""
-    return do_batch(dir_path, preset, mode, recursive, max_files, voice_cleanup, preserve_video, trim_silence,
-                    silence_threshold_db, min_silence_sec, output_dir, audio_track)
+    return _with_schema(do_batch(dir_path, preset, mode, recursive, max_files, voice_cleanup, preserve_video, trim_silence,
+                    silence_threshold_db, min_silence_sec, output_dir, audio_track))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=True))
@@ -1088,24 +1088,154 @@ def sound_qc_create_review_link(
     title: Annotated[str | None, Field(description="Optional title shown on the client review page (defaults to the file name).", max_length=120)] = None,
 ) -> dict:
     """Create a login-free client review link (waveform, timecode comments, before/after A/B) and a QC report URL by uploading a local audio/video file to a Sound QC web server (SOUND_QC_API_URL, default http://127.0.0.1:8765). Pass the ORIGINAL source file as file_path, not a sound_qc_fix output, because the server analyzes and corrects the upload itself to build the before/after comparison. Use only when the user wants to share results with a client or team for feedback/approval, not for offline checks. Uploads the file to that server. If no server is reachable, returns a local fallback (sound_qc_fix) and guidance."""
-    return do_create_review_link(file_path, preset, voice_cleanup, title)
+    return _with_schema(do_create_review_link(file_path, preset, voice_cleanup, title))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
 def sound_qc_check_credits() -> dict:
     """Report whether Sound QC runs in free local mode or cloud credit mode (SOUND_QC_API_KEY), and whether the review server is reachable. Call when the user asks about API keys, credits, plans, or before cloud features. The API key value is never returned."""
-    return do_check_credits()
+    return _with_schema(do_check_credits())
+
+
+
+
+# ===========================================================================
+# v0.3.0: delivery master (default toolset) + optional subtitle toolset
+# ===========================================================================
+SCHEMA_VERSION = "1.0"
+
+
+def _toolsets_from_argv(argv: list[str] | None = None) -> str | None:
+    """Parse --toolsets. Raises ValueError on unknown flags or a missing value."""
+    import argparse
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if any(a in ("-h", "--help", "-V", "--version") for a in argv):
+        return None
+    ap = argparse.ArgumentParser(prog="sound-qc-mcp", add_help=False, exit_on_error=False)
+    ap.add_argument("--toolsets", default=None)
+    try:
+        ns, extra = ap.parse_known_args(argv)
+    except argparse.ArgumentError as e:
+        raise ValueError(f"--toolsets needs a value ({e})")
+    if extra:
+        raise ValueError(f"unknown argument(s): {' '.join(extra)}")
+    return ns.toolsets if ns.toolsets is not None else os.environ.get("SOUND_QC_TOOLSETS")
+
+
+def register_v03_tools(toolsets: tuple[str, ...] | None = None) -> list[str]:
+    """Register v0.3 tools. deliver_video_master is always registered; subtitle_* only with the subtitle toolset."""
+    from . import v03
+    if toolsets is None:
+        toolsets = v03.parse_toolsets(_toolsets_from_argv())
+    registered = set(mcp._tool_manager._tools.keys()) if hasattr(mcp, "_tool_manager") else set()
+
+    if "deliver_video_master" not in registered:
+        @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False,
+                                              openWorldHint=False))
+        def deliver_video_master(
+            video_path: Annotated[str, Field(description="Path to ONE local video file (mp4, mov, m4v, mkv, webm).")],
+            subtitle_path: Annotated[str | None, Field(description="Optional external subtitle file (.srt, .vtt, .ass) timed to the source video. If omitted, the first embedded text subtitle track is used when present.")] = None,
+            preset: PresetArg = "youtube",
+            subtitle_profile: Annotated[Literal["youtube", "netflix_ko", "netflix_en", "shorts", "bbc", "custom"] | None, Field(description="Subtitle QA profile: youtube, netflix_ko, netflix_en, shorts, bbc, custom. Default youtube.")] = None,
+            trim_silence: Annotated[bool, Field(description="Cut long leading/trailing silence and shorten long pauses in BOTH video and audio (video is re-encoded with libx264 only when cuts happen) and retime subtitles to stay in sync. Default true.")] = True,
+            voice_cleanup: Annotated[bool, Field(description="Apply speech clean-up before loudness matching. Default false.")] = False,
+            silence_threshold_db: Annotated[float, Field(description="Silence threshold in dBFS (-80..-10). Default -40.", ge=-80, le=-10)] = -40.0,
+            min_silence_sec: Annotated[float, Field(description="Middle pauses longer than this (seconds, 0.2..10) are shortened. Default 1.5 for delivery masters.", ge=0.2, le=10)] = 1.5,
+            subtitle_offset_sec: Annotated[float, Field(description="Shift applied to subtitle times before retiming, in seconds (positive = later). Use if the subtitle file is offset from the video.")] = 0.0,
+            fix_subtitles: Annotated[bool, Field(description="Auto-repair subtitles (overlaps, durations, wrapping, numbering, UTF-8) before merging. Default true.")] = True,
+            embed_subtitles: Annotated[bool, Field(description="Also mux the corrected subtitles into the delivery MP4 as a soft mov_text track. A sidecar .srt is always written when subtitles exist. Default true.")] = True,
+            use_embedded_subtitles: Annotated[bool, Field(description="When subtitle_path is omitted, use the video's embedded text subtitle track if present. Default true.")] = True,
+            audio_track: TrackArg = 0,
+            output_dir: Annotated[str | None, Field(description="Folder for outputs. Default <video folder>/sound_qc_output.")] = None,
+            crf: Annotated[int, Field(description="libx264 quality when silence cuts require re-encoding (0..51, lower = better). Default 18.", ge=0, le=51)] = 18,
+            report_language: Annotated[Literal["ko", "en"], Field(description="Language of the HTML QC report. Default ko.")] = "ko",
+        ) -> dict:
+            """Make a delivery-ready MP4 from ONE video in a single call: normalize audio loudness to the preset, optionally cut long silences from video AND audio together (A/V stays in sync), auto-repair and retime subtitles (external .srt/.vtt/.ass or embedded), write the corrected .srt sidecar, soft-embed subtitles into the MP4, and produce a QC report (성적서) as JSON + HTML. Use when the user wants a finished deliverable video: '납품용으로 만들어줘', '영상 음량이랑 자막 정리해서 납품본 만들어줘', 'make a delivery master', 'normalize and add corrected subtitles'. Never modifies the source. Returns delivery_video, subtitle_sidecar, qc_report_json, qc_report_html, verdict (PASS/WARN/FAIL) and checks. Free, local, offline."""
+            return v03.do_deliver_video_master(
+                video_path, subtitle_path, preset, subtitle_profile, trim_silence, voice_cleanup,
+                silence_threshold_db, min_silence_sec, subtitle_offset_sec, fix_subtitles, embed_subtitles,
+                use_embedded_subtitles, audio_track, output_dir, crf, report_language)
+
+    if "subtitle" in toolsets and "subtitle_audit" not in registered:
+        _register_subtitle_tools(v03)
+    return sorted(mcp._tool_manager._tools.keys())
+
+
+_SubPath = Annotated[str, Field(description="Path to a local subtitle file (.srt, .vtt, .ass, .ssa).")]
+_SubProfile = Annotated[Literal["youtube", "netflix_ko", "netflix_en", "shorts", "bbc", "custom"], Field(description="QA profile: youtube, netflix_ko, netflix_en, shorts, bbc, custom. Default youtube.")]
+
+
+def _register_subtitle_tools(v03) -> None:
+    RO = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
+    RW = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
+
+    @mcp.tool(annotations=RO)
+    def subtitle_inspect(path: _SubPath,
+                         media_path: Annotated[str | None, Field(description="Optional media file to compare subtitle end time with media duration.")] = None,
+                         sample_cues: int = 5, include_styles: bool = True) -> dict:
+        """Inspect an SRT/VTT/ASS subtitle file: format, encoding, line endings, cue count, CPS/CPL stats, overlaps and short safe previews. Read-only. (Subtitle toolset, from subsync-gate.)"""
+        return v03.do_subtitle_inspect(path, media_path, sample_cues, include_styles)
+
+    @mcp.tool(annotations=RO)
+    def subtitle_audit(path: _SubPath, profile: _SubProfile = "youtube",
+                       media_path: Annotated[str | None, Field(description="Optional media file for overflow-past-end checks.")] = None,
+                       overrides: Annotated[dict | None, Field(description="Optional profile overrides, e.g. {\"max_cps\": 17}.")] = None,
+                       strict: bool = False, max_issues: int = 100) -> dict:
+        """Deterministic subtitle QA gate: returns PASS/WARN/FAIL with issue codes (overlaps, too fast CPS, long lines, short/long durations, ordering, encoding). Read-only. Use for '자막 검사', 'subtitle QA', 'check subtitles'."""
+        return v03.do_subtitle_audit(path, profile, media_path, overrides, strict, max_issues)
+
+    @mcp.tool(annotations=RW)
+    def subtitle_fix(path: _SubPath,
+                     output_path: Annotated[str | None, Field(description="Output path (default <stem>.fixed.<ext> next to the input).")] = None,
+                     allow_overwrite: bool = False,
+                     dry_run: Annotated[bool, Field(description="Preview changes without writing. Recommended first.")] = False,
+                     profile: _SubProfile = "youtube",
+                     operations: Annotated[dict | None, Field(description="Optional operations: shift_ms, scale_fps {source_fps,target_fps}, wrap_lines, split_long_cues, clamp_duration, strip_html_tags, resolve_overlaps, enforce_min_gap_ms. Defaults: sort, resolve overlaps, normalize whitespace, drop empty cues, renumber.")] = None,
+                     ) -> dict:
+        """Auto-repair subtitle defects and re-audit (before/after verdict). Writes a new file; never overwrites unless allow_overwrite=true. Use for '자막 보정해줘', 'fix subtitles', 'shift subtitles'."""
+        return v03.do_subtitle_fix(path, output_path, allow_overwrite, dry_run, profile, operations)
+
+    @mcp.tool(annotations=RW)
+    def subtitle_convert(path: _SubPath,
+                         target_format: Annotated[Literal["srt", "vtt", "ass"], Field(description="Target format.")],
+                         output_path: str | None = None, allow_overwrite: bool = False,
+                         preserve_styling: bool = True) -> dict:
+        """Convert subtitles between SRT, WebVTT and ASS with inline tag mapping and roundtrip verification. Writes a new file."""
+        return v03.do_subtitle_convert(path, target_format, output_path, allow_overwrite, preserve_styling)
+
+    @mcp.tool(annotations=RO)
+    def subtitle_diff_sync(source_path: _SubPath,
+                           target_path: Annotated[str, Field(description="Translated/edited subtitle to compare.")],
+                           max_drift_ms: int = 100, max_cps_ratio: float = 1.6,
+                           check_exact_cue_count: bool = True, max_mismatches: int = 100) -> dict:
+        """Compare source and translated/edited subtitles: cue count mismatch, per-cue timing drift and CPS expansion ratio. Read-only."""
+        return v03.do_subtitle_diff_sync(source_path, target_path, max_drift_ms, max_cps_ratio,
+                                         check_exact_cue_count, max_mismatches)
 
 
 def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
-        print("sound-qc-mcp: Sound QC MCP server over stdio. Configure it in your MCP client; "
-              "for terminal use run 'sound-qc --help'.")
+        print("sound-qc-mcp: Sound QC MCP server over stdio. Options: --toolsets audio[,subtitle] "
+              "(or env SOUND_QC_TOOLSETS). For terminal use run 'sound-qc --help'.")
         return
     if len(sys.argv) > 1 and sys.argv[1] in ("-V", "--version"):
         print(__version__)
         return
+    try:
+        register_v03_tools()
+    except ValueError as e:
+        print(f"sound-qc-mcp: {e}", file=sys.stderr)
+        sys.exit(2)
     mcp.run(transport="stdio")
+
+
+def _with_schema(obj):
+    """v0.3: every MCP tool result carries schema_version; errors also carry next_step."""
+    if isinstance(obj, dict):
+        obj = {"schema_version": SCHEMA_VERSION, **obj}
+        if obj.get("ok") is False:
+            obj.setdefault("next_step", obj.get("hint") or "Check the error code and message, fix the input, then retry.")
+    return obj
 
 
 if __name__ == "__main__":

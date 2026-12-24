@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "report_type": "delivery_video_master_qc",
+  "tool_version": "0.3.0",
+  "generated_at": "2026-12-24T07:37:05+09:00",
+  "verdict": "WARN",
+  "preset": "youtube",
+  "preset_targets": {
+    "target_lufs": -14.0,
+    "tolerance_lu": 1.0,
+    "true_peak_max_dbtp": -1.0
+  },
+  "source": {
+    "file": "/workspace/sound-qc-mcp/docs/demo/lecture_sample.mp4",
+    "sha256": "497258dfe6953bceb4e6931b76a2c53b93f39178d988f29586024556f0207934",
+    "duration_sec": 24.0,
+    "video_codec": "h264",
+    "resolution": "1280x720",
+    "subtitle_streams": []
+  },
+  "delivery": {
+    "file": "/workspace/sound-qc-mcp/docs/demo/delivery/lecture_sample_youtube_delivery.mp4",
+    "sha256": "1514c3dad886a618709759ab3769ce1d0726132ad983b3884ad1c8fb4baf755d",
+    "duration_sec": 16.268,
+    "streams": {
+      "video": [
+        {
+          "codec": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "audio": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "subtitle": [
+        {
+          "codec": "mov_text"
+        }
+      ],
+      "duration_sec": 16.268
+    },
+    "render": {
+      "video_reencoded": true,
+      "video_encoder": "libx264",
+      "reencode_reason": "silence cuts",
+      "source_video_codec": "h264",
+      "segments": 2
+    }
+  },
+  "audio": {
+    "before": {
+      "integrated_lufs": -46.9,
+      "true_peak_dbtp": -42.9,
+      "lra_lu": 5.9,
+      "noise_floor_db": null,
+      "clip_event_count": 0,
+      "silent": false,
+      "background": "clean",
+      "score": 60,
+      "grade": "C",
+      "issue_count": 4,
+      "warning_or_error_count": 4
+    },
+    "after": {
+      "integrated_lufs": -13.9,
+      "true_peak_dbtp": -9.9,
+      "lra_lu": 0.6,
+      "noise_floor_db": null,
+      "clip_event_count": 0,
+      "silent": false,
+      "background": "unknown",
+      "score": 100,
+      "grade": "A",
+      "issue_count": 2,
+      "warning_or_error_count": 0
+    },
+    "delta": {
+      "integrated_lufs": 33.0,
+      "true_peak_dbtp": 33.0,
+      "lra_lu": -5.3,
+      "score": 40
+    },
+    "voice_cleanup": false,
+    "normalization_mode": "linear",
+    "remaining_issues": []
+  },
+  "silence_trim": {
+    "enabled": true,
+    "changed": true,
+    "trimmed_sec": 7.74,
+    "region_count": 3,
+    "duration_before_sec": 24.0,
+    "duration_after_sec": 16.26,
+    "threshold_db_used": -75.9,
+    "video_reencoded": true,
+    "regions": [
+      {
+        "type": "leading",
+        "start_sec": 0.0,
+        "end_sec": 2.51,
+        "removed_sec": 2.36
+      },
+      {
+        "type": "internal",
+        "start_sec": 9.01,
+        "end_sec": 12.5,
+        "removed_sec": 3.14
+      },
+      {
+        "type": "trailing",
+        "start_sec": 21.51,
+        "end_sec": 24.0,
+        "removed_sec": 2.24
+      }
+    ]
+  },
+  "subtitles": {
+    "source": "file",
+    "profile": "youtube",
+    "input_format": "srt",
+    "verdict_before": "FAIL",
+    "issues_before": {
+      "SUB_E006_TIMECODE_OVERLAP": 1,
+      "SUB_W005_DURATION_TOO_SHORT": 1,
+      "SUB_W001_HIGH_CPS": 2,
+      "SUB_W003_EXCEEDS_MAX_CPL": 1
+    },
+    "fix_changes": {
+      "cues_before": 4,
+      "cues_after": 4,
+      "shifted_ms": 0,
+      "overlaps_resolved": 1,
+      "gaps_enforced": 0,
+      "durations_clamped": 1,
+      "lines_rewrapped": 1,
+      "cues_split": 0,
+      "cues_merged": 0,
+      "empty_cues_dropped": 0,
+      "reordered_cues": 0
+    },
+    "verdict_after_fix": "WARN",
+    "retiming": {
+      "cues_in": 4,
+      "cues_out": 4,
+      "dropped_in_removed_silence": 0,
+      "dropped_before_start": 0,
+      "overlaps_clamped_at_cuts": 0,
+      "subtitle_offset_sec": 0.0
+    },
+    "verdict_after": "WARN",
+    "issues_after": {
+      "SUB_W001_HIGH_CPS": 2,
+      "SUB_W003_EXCEEDS_MAX_CPL": 1
+    },
+    "cue_count_delivery": 4,
+    "last_cue_end_sec": 15.5,
+    "sidecar_srt": "/workspace/sound-qc-mcp/docs/demo/delivery/lecture_sample_youtube_delivery.srt",
+    "embedded_in_mp4": true,
+    "unparsed_blocks": 0
+  },
+  "checks": [
+    {
+      "check": "audio_loudness_preset",
+      "result": "-13.9 LUFS / TP -9.9 dBTP",
+      "ok": true
+    },
+    {
+      "check": "audio_qc_passes_spec",
+      "result": "score 100",
+      "ok": true
+    },
+    {
+      "check": "duration_matches_edit_plan",
+      "result": "16.268 s (expected 16.260 s)",
+      "ok": true
+    },
+    {
+      "check": "audio_video_same_length",
+      "result": "video 16.233 s / audio 16.268 s",
+      "ok": true
+    },
+    {
+      "check": "video_stream",
+      "result": "re-encoded libx264 (silence cuts)",
+      "ok": true
+    },
+    {
+      "check": "subtitle_qa",
+      "result": "WARN (3 issues)",
+      "ok": false
+    },
+    {
+      "check": "subtitles_within_duration",
+      "result": "last cue ends 15.500 s",
+      "ok": true
+    },
+    {
+      "check": "subtitles_embedded",
+      "result": "mov_text",
+      "ok": true
+    }
+  ],
+  "original_preserved": true
+}

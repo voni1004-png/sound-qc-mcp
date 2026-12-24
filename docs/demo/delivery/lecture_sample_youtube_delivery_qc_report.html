@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>납품 영상 QC 성적서</title>
+<style>
+body{font-family:-apple-system,'Malgun Gothic','Noto Sans KR',sans-serif;max-width:860px;margin:32px auto;color:#1f2328;padding:0 16px}
+h1{font-size:22px;border-bottom:2px solid #1f2328;padding-bottom:8px} h2{font-size:16px;margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
+th{background:#f6f8fa} .verdict{display:inline-block;padding:4px 14px;border-radius:6px;color:#fff;font-weight:700;background:#9a6700}
+.ok{color:#1a7f37;font-weight:600} .bad{color:#cf222e;font-weight:600} .meta{color:#57606a;font-size:13px}
+</style></head><body>
+<h1>납품 영상 QC 성적서</h1>
+<p><span class="verdict">WARN</span> &nbsp; <span class="meta">2026-12-24T07:37:05+09:00 · Sound QC MCP 0.3.0</span></p>
+<table>
+<tr><th>원본</th><td>/workspace/sound-qc-mcp/docs/demo/lecture_sample.mp4</td></tr>
+<tr><th>납품 파일</th><td>/workspace/sound-qc-mcp/docs/demo/delivery/lecture_sample_youtube_delivery.mp4</td></tr>
+<tr><th>프리셋</th><td>youtube (목표 -14.0 LUFS, TP ≤ -1.0 dBTP)</td></tr>
+<tr><th>길이</th><td>24.00 s → 16.27 s</td></tr>
+<tr><th>SHA-256 (납품)</th><td style="font-family:monospace;font-size:12px">1514c3dad886a618709759ab3769ce1d0726132ad983b3884ad1c8fb4baf755d</td></tr>
+</table>
+<h2>오디오 측정</h2>
+<table><tr><th>항목</th><th>보정 전</th><th>보정 후</th></tr>
+<tr><td>Integrated loudness (LUFS)</td><td>-46.90</td><td>-13.90</td></tr>
+<tr><td>True Peak (dBTP)</td><td>-42.90</td><td>-9.90</td></tr>
+<tr><td>LRA (LU)</td><td>5.90</td><td>0.60</td></tr>
+<tr><td>Noise floor (dB)</td><td>-</td><td>-</td></tr>
+<tr><td>Clipping events</td><td>0</td><td>0</td></tr>
+<tr><td>QC score</td><td>60</td><td>100</td></tr>
+</table>
+<h2>무음 정리</h2>
+<table><tr><th style='width:38%'>무음 정리 사용</th><td>예</td></tr><tr><th style='width:38%'>실제 컷 발생</th><td>예</td></tr><tr><th style='width:38%'>제거된 시간</th><td>7.74 s</td></tr><tr><th style='width:38%'>정리 구간 수</th><td>3</td></tr><tr><th style='width:38%'>영상 재인코딩</th><td>예</td></tr></table>
+<h2>자막</h2>
+<table><tr><th style='width:38%'>자막 출처</th><td>외부 자막 파일</td></tr><tr><th style='width:38%'>검사 프로필</th><td>youtube</td></tr><tr><th style='width:38%'>보정 전 판정</th><td>FAIL</td></tr><tr><th style='width:38%'>자동 보정 후 판정</th><td>WARN</td></tr><tr><th style='width:38%'>납품 자막 판정</th><td>WARN</td></tr><tr><th style='width:38%'>납품 자막 큐 수</th><td>4</td></tr><tr><th style='width:38%'>무음 컷으로 삭제된 큐</th><td>0</td></tr><tr><th style='width:38%'>읽지 못해 제외된 블록</th><td>0</td></tr><tr><th style='width:38%'>MP4 내장(mov_text)</th><td>예</td></tr></table><p class='meta'>남은 자막 경고: SUB_W001_HIGH_CPS x2, SUB_W003_EXCEEDS_MAX_CPL x1</p>
+<h2>검사 항목</h2>
+<table><tr><th>검사</th><th>결과</th><th>판정</th></tr><tr><td>audio_loudness_preset</td><td>-13.9 LUFS / TP -9.9 dBTP</td><td class='ok'>OK</td></tr><tr><td>audio_qc_passes_spec</td><td>score 100</td><td class='ok'>OK</td></tr><tr><td>duration_matches_edit_plan</td><td>16.268 s (expected 16.260 s)</td><td class='ok'>OK</td></tr><tr><td>audio_video_same_length</td><td>video 16.233 s / audio 16.268 s</td><td class='ok'>OK</td></tr><tr><td>video_stream</td><td>re-encoded libx264 (silence cuts)</td><td class='ok'>OK</td></tr><tr><td>subtitle_qa</td><td>WARN (3 issues)</td><td class='bad'>CHECK</td></tr><tr><td>subtitles_within_duration</td><td>last cue ends 15.500 s</td><td class='ok'>OK</td></tr><tr><td>subtitles_embedded</td><td>mov_text</td><td class='ok'>OK</td></tr></table>
+<h2>남은 오디오 이슈</h2>
+<ul><li>없음</li></ul>
+<p class="meta">이 성적서는 자동 측정 결과이며 원본 파일은 변경되지 않았습니다.</p>
+</body></html>
